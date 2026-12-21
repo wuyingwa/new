@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森沐生活 SENMU LIVING｜讓自然融入日常的純粹香氛與冷製皂</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: 思源宋體 (Noto Serif TC) 與 思源黑體 (Noto Sans TC) 搭配 Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 自訂色彩與字體配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FCFBF8',
+                            100: '#F8F6F0', // 主色調：米白
+                            200: '#EFECE2',
+                            300: '#E2DDD0',
+                        },
+                        forest: {
+                            700: '#3B5C4E',
+                            800: '#2E4A3E', // 主色調：森林綠
+                            900: '#1F332A',
+                        },
+                        wood: {
+                            400: '#D6B496',
+                            500: '#C89F7B', // 點綴色：暖木色
+                            600: '#B08662',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        en: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(46, 74, 62, 0.08)',
+                        'card': '0 4px 20px -2px rgba(46, 74, 62, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自訂滾動條與微動畫 */
+        body {
+            background-color: #F8F6F0;
+            color: #2C3531;
+            overflow-x: hidden;
+        }
+
+        /* 捲動進場淡入動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 圖片懸停微放大 */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.06);
+        }
+
+        /* 柔和浮動裝飾動畫 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* 彈窗過渡 */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-panel {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest-800 selection:text-cream-100">
+
+    <!-- ==================== 1. 頂部導覽列 (Navbar) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream-100/80 backdrop-blur-md border-b border-forest-800/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 品牌 Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-forest-800 flex items-center justify-center text-cream-100 transition-transform duration-500 group-hover:rotate-12">
+                        <!-- 葉片 SVG Icon -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.5-7-7.5-7-11.5C5 5.36 8.13 2 12 2s7 3.36 7 7.5c0 4-2.5 8-7 11.5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 5l-3-2.5M12 11.5l3-2.5"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl font-semibold tracking-widest text-forest-800">森沐生活</span>
+                        <span class="font-en text-xs tracking-[0.25em] text-wood-600 uppercase -mt-1">Senmu Living</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版錨點選單 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm tracking-wider text-forest-800/80 hover:text-forest-800 transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-wood-500 hover:after:w-full after:transition-all">品牌故事</a>
+                    <a href="#products" class="text-sm tracking-wider text-forest-800/80 hover:text-forest-800 transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-wood-500 hover:after:w-full after:transition-all">精選商品</a>
+                    <a href="#values" class="text-sm tracking-wider text-forest-800/80 hover:text-forest-800 transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-wood-500 hover:after:w-full after:transition-all">品牌堅持</a>
+                    <a href="#contact" class="text-sm tracking-wider text-forest-800/80 hover:text-forest-800 transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-wood-500 hover:after:w-full after:transition-all">預約體驗</a>
+                </nav>
+
+                <!-- 右側操作區：購物袋 & CTA -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- 購物車按鈕 -->
+                    <button onclick="toggleCartDrawer()" aria-label="開啟購物袋" class="relative p-2.5 rounded-full text-forest-800 hover:bg-cream-200 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-badge" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-wood-500 text-white text-[10px] font-medium flex items-center justify-center transition-transform scale-100">0</span>
+                    </button>
+
+                    <!-- 立即探索按鈕 -->
+                    <a href="#products" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-forest-800 text-cream-100 text-sm tracking-wider hover:bg-forest-700 transition-all shadow-sm hover:shadow">
+                        立即探索
+                    </a>
+
+                    <!-- 手機版漢堡按鈕 -->
+                    <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2.5 rounded-xl text-forest-800 hover:bg-cream-200 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-forest-800/10 px-6 pt-3 pb-6 space-y-2 shadow-soft">
+            <a href="#about" class="mobile-link block py-3 text-base text-forest-800 border-b border-cream-200">品牌故事</a>
+            <a href="#products" class="mobile-link block py-3 text-base text-forest-800 border-b border-cream-200">精選商品</a>
+            <a href="#values" class="mobile-link block py-3 text-base text-forest-800 border-b border-cream-200">品牌堅持</a>
+            <a href="#contact" class="mobile-link block py-3 text-base text-forest-800">預約體驗</a>
+            <div class="pt-3">
+                <a href="#products" class="mobile-link block w-full text-center py-3 rounded-full bg-forest-800 text-cream-100 text-sm tracking-wider">立即探索全系列</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. 首屏主視覺 (Hero Section) ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- 背景柔和光暈裝飾 -->
+        <div class="absolute top-20 -left-24 w-96 h-96 bg-wood-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-[30rem] h-[30rem] bg-forest-800/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- 左側品牌文案區 (佔 6 欄) -->
+                <div class="lg:col-span-6 space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-forest-800/10 text-forest-800 text-xs sm:text-sm tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-wood-500"></span>
+                        台灣山林植萃 × 45日低溫冷製
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-forest-900 leading-[1.2] tracking-wide">
+                        讓自然融入日常，<br>
+                        <span class="text-forest-700 font-normal">喚醒感官的純粹呼吸</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-forest-800/75 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                        在繁忙的都市節奏中，為自己留下一段靜謐的沐浴與留香時光。森沐生活嚴選台灣高山檜木、冷壓初榨植物油與天然精油，手工慢製每一塊溫潤純淨的冷製皂與空間香氛。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-full bg-forest-800 text-cream-100 text-sm tracking-widest hover:bg-forest-700 transition-all shadow-soft hover:-translate-y-0.5 text-center">
+                            探索系列產品
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-full border border-forest-800/30 text-forest-800 text-sm tracking-widest hover:bg-cream-200/70 transition-all text-center">
+                            了解品牌故事
+                        </a>
+                    </div>
+
+                    <!-- 迷你質感指標 -->
+                    <div class="pt-6 border-t border-forest-800/10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-en text-2xl sm:text-3xl font-semibold text-forest-800">100%</p>
+                            <p class="text-xs text-forest-800/65 mt-0.5">天然植物油脂</p>
+                        </div>
+                        <div>
+                            <p class="font-en text-2xl sm:text-3xl font-semibold text-forest-800">45 Days</p>
+                            <p class="text-xs text-forest-800/65 mt-0.5">恆溫靜置熟成</p>
+                        </div>
+                        <div>
+                            <p class="font-en text-2xl sm:text-3xl font-semibold text-forest-800">0%</p>
+                            <p class="text-xs text-forest-800/65 mt-0.5">人工香精與防腐劑</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側不對稱雙圖視覺拼貼 (佔 6 欄) -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <!-- 主圖：手工冷製皂與自然亞麻質感 -->
+                        <div class="rounded-3xl overflow-hidden shadow-soft aspect-[4/5] sm:aspect-[4/4.5] bg-cream-200 relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=1000&q=85" 
+                                alt="森沐生活手工冷製皂與天然植萃" 
+                                onerror="this.src='https://placehold.co/800x950/E2DDD0/2E4A3E?text=SENMU+LIVING'"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest-900/20 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- 浮動小圖卡片：植物精油與擴香意象 -->
+                        <div class="hidden sm:block absolute -bottom-8 -left-10 w-56 rounded-2xl overflow-hidden shadow-soft border-4 border-cream-100 bg-cream-50 animate-float">
+                            <img 
+                                src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80" 
+                                alt="天然植物精油萃取" 
+                                onerror="this.src='https://placehold.co/400x300/C89F7B/F8F6F0?text=Natural+Oil'"
+                                class="w-full h-36 object-cover"
+                            >
+                            <div class="p-3.5 bg-cream-50">
+                                <p class="font-serif text-xs font-semibold text-forest-800">阿里山檜木 × 雪松精油</p>
+                                <p class="text-[11px] text-forest-800/60 mt-0.5">純淨蒸餾・溫和親膚</p>
+                            </div>
+                        </div>
+
+                        <!-- 右上角質感印章 SVG -->
+                        <div class="absolute -top-5 -right-3 sm:-right-6 w-24 h-24 rounded-full bg-cream-100/95 backdrop-blur-sm shadow-card border border-wood-500/30 flex flex-col items-center justify-center text-center p-2 rotate-12">
+                            <span class="font-en text-[10px] tracking-widest text-wood-600 uppercase">Handcrafted</span>
+                            <span class="font-serif text-xs font-semibold text-forest-800 my-0.5">台灣手作</span>
+                            <span class="font-en text-[10px] tracking-widest text-wood-600">EST. 2021</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 品牌故事 (About Us) ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-cream-50 border-y border-forest-800/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- 左側工藝攝影圖 -->
+                <div class="lg:col-span-6 order-2 lg:order-1 reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-soft aspect-[4/3] bg-cream-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85" 
+                            alt="森沐生活 45天低溫冷製工藝" 
+                            onerror="this.src='https://placehold.co/800x600/2E4A3E/F8F6F0?text=Craftsmanship'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+                <!-- 右側品牌理念敘事 -->
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 reveal">
+                    <div class="space-y-2">
+                        <span class="font-en text-sm tracking-[0.25em] text-wood-600 uppercase">Our Philosophy</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-900 leading-snug">
+                            把台灣山林的晨霧與木香，<br>凝結成溫柔的日常陪伴
+                        </h2>
+                    </div>
+
+                    <p class="text-forest-800/80 leading-relaxed font-light text-base">
+                        「森沐生活 SENMU LIVING」誕生於對土地的深情凝視。我們相信，肌膚與嗅覺是人與自然最直接的橋樑。捨棄工業快速皂化與化學合成香精，我們堅持以低於 40°C 的冷製法（Cold Process），完整保留橄欖油、乳油木果脂與台灣山茶花油中的天然甘油與營養成分。
+                    </p>
+
+                    <p class="text-forest-800/80 leading-relaxed font-light text-base">
+                        每一塊皂體皆需在恆溫、微風流通的木架上靜置熟成整整 45 天，等待鹼度自然退去，化為如絲綢般綿密溫潤的泡沫。點燃一盞燭火或開啟一瓶擴香，彷彿走進雨後的台灣檜木林，讓疲憊的身心重新歸零。
+                    </p>
+
+                    <!-- 三大工藝核心標籤 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-cream-100 border border-forest-800/10">
+                            <div class="w-8 h-8 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center mb-3">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <h3 class="font-serif text-sm font-semibold text-forest-900">嚴選台灣山林植萃</h3>
+                            <p class="text-xs text-forest-800/65 mt-1 leading-relaxed">契作小農檜木、肖楠、烏龍茶與高冷柑橘精油。</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-cream-100 border border-forest-800/10">
+                            <div class="w-8 h-8 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center mb-3">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h3 class="font-serif text-sm font-semibold text-forest-900">45天低溫冷製熟成</h3>
+                            <p class="text-xs text-forest-800/65 mt-1 leading-relaxed">保留天然保濕甘油，洗後水潤不緊繃。</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-cream-100 border border-forest-800/10">
+                            <div class="w-8 h-8 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center mb-3">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <h3 class="font-serif text-sm font-semibold text-forest-900">零化學合成添加</h3>
+                            <p class="text-xs text-forest-800/65 mt-1 leading-relaxed">無介面活性劑、無防腐劑，敏弱肌也能安心使用。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 精選產品展示 (Featured Products) ==================== -->
+    <section id="products" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- 區塊標題與分類篩選器 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="font-en text-sm tracking-[0.25em] text-wood-600 uppercase">Curated Collection</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest-900 mt-2">森沐精選系列</h2>
+                    <p class="text-forest-800/70 text-sm sm:text-base mt-2 font-light">點擊商品可查看完整成分與香氣前中後調介紹</p>
+                </div>
+
+                <!-- 分類篩選按鈕 -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button data-category="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider transition-all bg-forest-800 text-cream-100">全部商品</button>
+                    <button data-category="soap" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider transition-all bg-cream-200/80 text-forest-800 hover:bg-cream-200">手工冷製皂</button>
+                    <button data-category="fragrance" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider transition-all bg-cream-200/80 text-forest-800 hover:bg-cream-200">空間香氛</button>
+                    <button data-category="body" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm tracking-wider transition-all bg-cream-200/80 text-forest-800 hover:bg-cream-200">身體養護</button>
+                </div>
+            </div>
+
+            <!-- 商品卡片網格 (由 JS 動態渲染以支援篩選與詳情彈窗) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- 商品卡片將透過 JavaScript 注入 -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. 品牌優勢與顧客評價 (Why Choose Us & Testimonials) ==================== -->
+    <section id="values" class="py-20 lg:py-28 bg-forest-800 text-cream-100 relative overflow-hidden">
+        <!-- 背景細微紋理圓圈 -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border border-cream-100/10 pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-[32rem] h-[32rem] rounded-full border border-cream-100/10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- 3 項核心數據與永續承諾 -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="font-en text-sm tracking-[0.25em] text-wood-400 uppercase">Pure & Sustainable</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream-100 mt-2">對肌膚溫柔，對土地友善的承諾</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 reveal">
+                <div class="p-8 rounded-3xl bg-forest-900/50 border border-cream-100/10 text-center space-y-3">
+                    <p class="font-en text-4xl sm:text-5xl font-semibold text-wood-400">100%</p>
+                    <h3 class="font-serif text-lg font-medium text-cream-100">純天然植物萃取配方</h3>
+                    <p class="text-sm text-cream-100/70 font-light leading-relaxed">
+                        全系列通過 SGS 檢驗，不添加 SLS/SLES 石化介面活性劑、Paraben 防腐劑與合成色素。
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-forest-900/50 border border-cream-100/10 text-center space-y-3">
+                    <p class="font-en text-4xl sm:text-5xl font-semibold text-wood-400">45 Days</p>
+                    <h3 class="font-serif text-lg font-medium text-cream-100">職人慢工低溫熟成</h3>
+                    <p class="text-sm text-cream-100/70 font-light leading-relaxed">
+                        每批次限量手工打皂，經歷 1,080 小時自然風乾熟成，造就綿密如鮮奶油般的親膚泡沫。
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-forest-900/50 border border-cream-100/10 text-center space-y-3">
+                    <p class="font-en text-4xl sm:text-5xl font-semibold text-wood-400">98%</p>
+                    <h3 class="font-serif text-lg font-medium text-cream-100">環境友善可分解包裝</h3>
+                    <p class="text-sm text-cream-100/70 font-light leading-relaxed">
+                        採用 FSC 認證再生棉紙、大豆油墨印刷與可重複填充琥珀玻璃瓶，減少一次性塑料浪費。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 顧客真實回饋 -->
+            <div class="border-t border-cream-100/15 pt-16 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                    <div>
+                        <span class="font-en text-xs tracking-[0.25em] text-wood-400 uppercase">Customer Stories</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream-100 mt-1">來自日常使用者的靜謐回饋</h3>
+                    </div>
+                    <p class="text-xs text-cream-100/60 mt-2 sm:mt-0">平均滿意度 4.9 / 5.0 顆星</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 評價 1 -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-cream-100 text-forest-900 shadow-soft flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex text-wood-500 text-sm">★★★★★</div>
+                            <p class="text-sm sm:text-base text-forest-800/85 leading-relaxed font-light">
+                                「加班回到家最期待的就是用『檜木晨露冷製皂』洗澡。熱水沖下去的瞬間，整間浴室都是很溫潤的台灣檜木與雪松香氣，洗完皮膚完全不會乾澀，真的有被療癒到！」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-forest-800/10">
+                            <div class="w-10 h-10 rounded-full bg-forest-800 text-cream-100 flex items-center justify-center font-serif text-sm">林</div>
+                            <div>
+                                <p class="text-sm font-medium text-forest-900">林小姐｜32歲 視覺設計師</p>
+                                <p class="text-xs text-forest-800/60">回購 4 次・偏愛木質調</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 評價 2 -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-cream-100 text-forest-900 shadow-soft flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex text-wood-500 text-sm">★★★★★</div>
+                            <p class="text-sm sm:text-base text-forest-800/85 leading-relaxed font-light">
+                                「我是換季很容易乾癢的敏感肌，以前不太敢用香氛類產品。森沐的冷製皂沒有人工香精的刺鼻感，泡沫非常細緻，連洗臉都很溫和，現在全家人都跟著一起用了。」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-forest-800/10">
+                            <div class="w-10 h-10 rounded-full bg-wood-500 text-white flex items-center justify-center font-serif text-sm">陳</div>
+                            <div>
+                                <p class="text-sm font-medium text-forest-900">陳先生｜36歲 軟體工程師</p>
+                                <p class="text-xs text-forest-800/60">敏感肌使用者</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 評價 3 -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-cream-100 text-forest-900 shadow-soft flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex text-wood-500 text-sm">★★★★★</div>
+                            <p class="text-sm sm:text-base text-forest-800/85 leading-relaxed font-light">
+                                「白茶與雪松擴香瓶放在臥室床頭剛剛好，香氣不會太濃烈，是一種很乾淨、像剛曬過太陽的亞麻被單氣息。包裝紙盒也很有質感，上個月買來送朋友生日禮物大受好評！」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-forest-800/10">
+                            <div class="w-10 h-10 rounded-full bg-forest-700 text-cream-100 flex items-center justify-center font-serif text-sm">張</div>
+                            <div>
+                                <p class="text-sm font-medium text-forest-900">張小姐｜28歲 品牌企劃</p>
+                                <p class="text-xs text-forest-800/60">空間香氛愛好者</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. 預約體驗與聯絡表單 (Contact Section) ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream-50 rounded-3xl shadow-soft border border-forest-800/10 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- 左側門市與體驗介紹 -->
+                    <div class="lg:col-span-5 bg-cream-200/70 p-8 sm:p-12 flex flex-col justify-between space-y-8">
+                        <div class="space-y-4">
+                            <span class="font-en text-sm tracking-[0.25em] text-wood-600 uppercase">Visit & Experience</span>
+                            <h2 class="font-serif text-3xl font-semibold text-forest-900 leading-snug">
+                                預約一場專屬的<br>山林調香與試洗體驗
+                            </h2>
+                            <p class="text-sm text-forest-800/75 leading-relaxed font-light">
+                                歡迎親臨台北大安概念店，在靜謐的木質空間中體驗全系列冷製皂試洗，或預約一對一天然精油調香工作坊。企業禮贈與婚禮小物客製亦歡迎來信洽詢。
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 text-sm text-forest-800/85 border-t border-forest-800/10 pt-6">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-wood-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <div>
+                                    <p class="font-medium text-forest-900">台北大安概念店</p>
+                                    <p class="text-forest-800/70 mt-0.5">台北市大安區青田街 12 巷 8 號 1 樓</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-wood-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <div>
+                                    <p class="font-medium text-forest-900">營業時間</p>
+                                    <p class="text-forest-800/70 mt-0.5">週二至週日 11:00 – 20:00（週一公休）</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-wood-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <div>
+                                    <p class="font-medium text-forest-900">客服信箱與電話</p>
+                                    <p class="text-forest-800/70 mt-0.5">hello@senmuliving.tw｜02-2391-8820</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側互動表單 -->
+                    <div class="lg:col-span-7 p-8 sm:p-12">
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium tracking-wider text-forest-800 mb-2">您的姓名 *</label>
+                                    <input type="text" id="name" required placeholder="例如：王小涵" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-forest-800/15 text-forest-900 text-sm focus:outline-none focus:border-forest-800 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-medium tracking-wider text-forest-800 mb-2">電子信箱 *</label>
+                                    <input type="email" id="email" required placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-forest-800/15 text-forest-900 text-sm focus:outline-none focus:border-forest-800 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service" class="block text-xs font-medium tracking-wider text-forest-800 mb-2">感興趣的服務項目</label>
+                                <select id="service" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-forest-800/15 text-forest-900 text-sm focus:outline-none focus:border-forest-800 transition-colors">
+                                    <option value="workshop">週末天然精油調香體驗課程（約 90 分鐘）</option>
+                                    <option value="store">台北大安概念店・一對一試洗與聞香導覽</option>
+                                    <option value="gift">企業客製禮盒 / 婚禮小物合作諮詢</option>
+                                    <option value="other">其他商品諮詢與建議</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-medium tracking-wider text-forest-800 mb-2">留言與希望預約時段 *</label>
+                                <textarea id="message" rows="4" required placeholder="請告訴我們您偏好的日期時段，或想了解的商品細節..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-forest-800/15 text-forest-900 text-sm focus:outline-none focus:border-forest-800 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-forest-800 text-cream-100 text-sm tracking-widest hover:bg-forest-700 transition-all shadow-sm">
+                                送出預約與諮詢
+                            </button>
+                        </form>
+
+                        <!-- 表單送出成功訊息回饋 (預設隱藏) -->
+                        <div id="form-success" class="hidden py-12 text-center space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center mx-auto">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-forest-900">感謝您的預約與來信</h3>
+                            <p class="text-sm text-forest-800/75 max-w-md mx-auto leading-relaxed">
+                                我們已收到您的訊息，森沐生活香氛顧問將於 24 小時內透過電子信箱與您聯繫確認細節。
+                            </p>
+                            <button onclick="resetContactForm()" class="mt-4 px-6 py-2.5 rounded-full border border-forest-800/30 text-xs text-forest-800 hover:bg-cream-200 transition-colors">
+                                填寫另一則訊息
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 頁尾 (Footer) ==================== -->
+    <footer class="bg-forest-900 text-cream-100/80 pt-16 pb-10 border-t border-cream-100/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream-100/10">
+                
+                <!-- 品牌簡介 -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-cream-100/10 flex items-center justify-center text-wood-400">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.5-7-7.5-7-11.5C5 5.36 8.13 2 12 2s7 3.36 7 7.5c0 4-2.5 8-7 11.5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl font-semibold tracking-widest text-cream-100">森沐生活 SENMU LIVING</span>
+                    </div>
+                    <p class="text-sm text-cream-100/65 font-light leading-relaxed max-w-sm">
+                        讓自然融入日常，喚醒感官的純粹呼吸。堅持台灣在地植萃與 45 天低溫冷製工藝，陪伴每一個需要靜謐療癒的時刻。
+                    </p>
+                </div>
+
+                <!-- 快速連結 -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-serif text-sm font-semibold text-cream-100 tracking-wider">探索森沐</h4>
+                    <ul class="space-y-2 text-sm font-light">
+                        <li><a href="#about" class="hover:text-wood-400 transition-colors">品牌故事與工藝</a></li>
+                        <li><a href="#products" class="hover:text-wood-400 transition-colors">全系列手工冷製皂</a></li>
+                        <li><a href="#products" class="hover:text-wood-400 transition-colors">天然空間擴香與蠟燭</a></li>
+                        <li><a href="#contact" class="hover:text-wood-400 transition-colors">調香工作坊預約</a></li>
+                    </ul>
+                </div>
+
+                <!-- 社群與訂閱 -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-serif text-sm font-semibold text-cream-100 tracking-wider">追蹤我們的山林日常</h4>
+                    <p class="text-xs text-cream-100/65 font-light">追蹤 Instagram 與 Facebook，獲取季節限定香氣與工作坊開課資訊。</p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <!-- Instagram -->
+                        <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full border border-cream-100/20 flex items-center justify-center hover:bg-wood-500 hover:border-wood-500 hover:text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-full border border-cream-100/20 flex items-center justify-center hover:bg-wood-500 hover:border-wood-500 hover:text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <!-- LINE -->
+                        <a href="#contact" aria-label="LINE 官方帳號" class="px-4 h-10 rounded-full border border-cream-100/20 flex items-center justify-center text-xs tracking-wider hover:bg-wood-500 hover:border-wood-500 hover:text-white transition-all">
+                            LINE 官方帳號
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-100/50 gap-4">
+                <p>&copy; 2026 森沐生活 SENMU LIVING Co., Ltd. All Rights Reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#contact" class="hover:text-cream-100 transition-colors">隱私權政策</a>
+                    <a href="#contact" class="hover:text-cream-100 transition-colors">退換貨說明</a>
+                    <a href="#contact" class="hover:text-cream-100 transition-colors">SGS 檢驗報告</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 商品詳情互動彈窗 (Product Detail Modal) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- 遮罩 -->
+        <div onclick="closeProductModal()" class="modal-backdrop fixed inset-0 bg-forest-900/60 backdrop-blur-sm"></div>
+        
+        <!-- 彈窗主體 -->
+        <div class="modal-panel relative bg-cream-50 w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col md:flex-row">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeProductModal()" aria-label="關閉視窗" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-cream-100/90 text-forest-900 flex items-center justify-center hover:bg-forest-800 hover:text-cream-100 transition-colors shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- 左側商品圖 -->
+            <div class="md:w-1/2 bg-cream-200 aspect-square md:aspect-auto">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <!-- 右側詳細介紹 -->
+            <div class="md:w-1/2 p-6 sm:p-8 overflow-y-auto flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div>
+                        <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-wood-500/15 text-wood-600 text-xs font-medium"></span>
+                        <h3 id="modal-title" class="font-serif text-2xl font-semibold text-forest-900 mt-2"></h3>
+                        <p id="modal-subtitle" class="text-xs text-forest-800/60 mt-0.5"></p>
+                    </div>
+
+                    <p id="modal-price" class="font-en text-2xl font-semibold text-forest-800"></p>
+
+                    <p id="modal-desc" class="text-sm text-forest-800/80 leading-relaxed font-light"></p>
+
+                    <!-- 香調與成分卡片 -->
+                    <div class="p-4 rounded-2xl bg-cream-100 border border-forest-800/10 space-y-2.5 text-xs">
+                        <div>
+                            <span class="font-semibold text-forest-900">香氣層次：</span>
+                            <span id="modal-notes" class="text-forest-800/80"></span>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-forest-900">核心植萃：</span>
+                            <span id="modal-ingredients" class="text-forest-800/80"></span>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-forest-900">規格容量：</span>
+                            <span id="modal-spec" class="text-forest-800/80"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button id="modal-add-btn" class="w-full py-3.5 rounded-full bg-forest-800 text-cream-100 text-sm tracking-widest hover:bg-forest-700 transition-all shadow-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        加入購物袋
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 購物袋側邊抽屜 (Cart Drawer) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer()" class="fixed inset-0 bg-forest-900/50 backdrop-blur-xs"></div>
+        <div class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-cream-50 shadow-2xl z-10 flex flex-col justify-between p-6 sm:p-8">
+            <!-- 頂部標題 -->
+            <div class="flex items-center justify-between pb-4 border-b border-forest-800/10">
+                <h3 class="font-serif text-xl font-semibold text-forest-900">您的購物袋</h3>
+                <button onclick="toggleCartDrawer()" aria-label="關閉購物袋" class="p-2 rounded-full hover:bg-cream-200 text-forest-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- 購物車清單區 -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto py-6 space-y-4">
+                <!-- 動態渲染 -->
+            </div>
+
+            <!-- 底部結帳區 -->
+            <div class="pt-4 border-t border-forest-800/10 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-forest-800/75">小計（免運優惠門檻 NT$ 1,200）</span>
+                    <span id="cart-total" class="font-en text-xl font-semibold text-forest-900">NT$ 0</span>
+                </div>
+                <button onclick="checkoutSimulation()" class="w-full py-3.5 rounded-full bg-forest-800 text-cream-100 text-sm tracking-widest hover:bg-forest-700 transition-all">
+                    前往模擬結帳
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 輕量提示吐司 (Toast Notification) ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-forest-900 text-cream-100 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
+            <span class="w-2 h-2 rounded-full bg-wood-400"></span>
+            <span id="toast-message">已加入購物袋</span>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動邏輯 ==================== -->
+    <script>
+        // 1. 商品資料庫
+        const productsData = [
+            {
+                id: 1,
+                category: 'soap',
+                tag: '經典熱銷・手工冷製皂',
+                title: '檜木晨露冷製皂',
+                subtitle: 'Hinoki Morning Dew Cold Process Soap',
+                price: 420,
+                spec: '110g ± 5g / 45日熟成',
+                shortDesc: '揉合阿里山檜木與大西洋雪松精油，洗去整日疲憊，留下森林雨後的清冽木香。',
+                fullDesc: '專為台灣濕熱氣候研發的溫和潔膚配方。以冷壓初榨橄欖油與乳油木果脂為基底，搭配台灣高山檜木精油，泡沫細膩綿密，能溫和帶走多餘油脂同時鎖住肌膚水分。',
+                notes: '前調：佛手柑 / 中調：台灣檜木、扁柏 / 後調：大西洋雪松、岩蘭草',
+                ingredients: '冷壓初榨橄欖油、乳油木果脂、甜杏仁油、台灣檜木精油、高山礦泥粉',
+                img: 'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                category: 'fragrance',
+                tag: '空間擴香・靜謐木質',
+                title: '白茶與雪松擴香瓶',
+                subtitle: 'White Tea & Cedarwood Reed Diffuser',
+                price: 1280,
+                spec: '150ml 琥珀玻璃瓶 / 附天然蘆葦擴香枝 6 支',
+                shortDesc: '清雅微甘的台灣白茶交織溫潤雪松，為臥室與書房營造如晨光般的純淨靜謐。',
+                fullDesc: '採用植物性天然擴香基底油，不含酒精與鄰苯二甲酸酯，香氣擴散柔和且持久約 8 至 10 週。琥珀色遮光玻璃瓶身能有效保護精油活性，同時成為空間中的靜物風景。',
+                notes: '前調：青檸、白茶嫩葉 / 中調：鼠尾草、小豆蔻 / 後調：維吉尼亞雪松、白麝香',
+                ingredients: '天然植物萃取香氛基底、台灣白茶精萃、雪松精油、鼠尾草精油',
+                img: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                category: 'fragrance',
+                tag: '大豆香氛蠟燭・舒壓療癒',
+                title: '山嵐柑橘精油蠟燭',
+                subtitle: 'Mountain Mist Citrus Soy Candle',
+                price: 980,
+                spec: '200g / 燃燒時間約 40 小時',
+                shortDesc: '100% 天然大豆蠟與無鉛純棉燭芯，點燃溫暖微光，釋放陽光柑橘與草本清香。',
+                fullDesc: '低溫融化的天然大豆蠟液亦可作為溫熱指緣保養油使用。融合新竹峨眉桶柑精油與迷迭香，適合在閱讀、瑜珈或睡前放鬆時點燃，驅散焦慮思緒。',
+                notes: '前調：台灣甜橙、檸檬馬鞭草 / 中調：迷迭香、薰衣草 / 後調：安息香、檀木',
+                ingredients: '美國認證 100% 大豆蠟、乳油木果蠟、新竹桶柑精油、迷迭香精油',
+                img: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                category: 'body',
+                tag: '深層滋養・隨身修護',
+                title: '靜謐苔蘚植萃護手霜',
+                subtitle: 'Quiet Moss Botanical Hand Cream',
+                price: 680,
+                spec: '50ml 環保鋁管包裝',
+                shortDesc: '輕盈好吸收的山茶花油與積雪草修護配方，在指尖留下雨後森林苔蘚的沉靜氣息。',
+                fullDesc: '針對長時間待在冷氣房的雙手設計，質地如絲絨般滑順不黏膩，抹開後迅速形成透氣保濕膜。每次塗抹都像為雙手做了一場迷你森林浴。',
+                notes: '前調：苦橙葉、無花果葉 / 中調：橡木苔、天竺葵 / 後調：廣藿香、癒創木',
+                ingredients: '台灣苦茶油、積雪草萃取、維他命 B5、橡木苔與廣藿香複方精油',
+                img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 2. 購物車狀態
+        let cart = [];
+
+        // 3. 渲染商品列表
+        function renderProducts(filterCategory = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filterCategory === 'all' 
+                ? productsData 
+                : productsData.filter(p => p.category === filterCategory);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="group bg-cream-50 rounded-3xl overflow-hidden border border-forest-800/10 shadow-card hover:shadow-soft transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <!-- 商品圖片 -->
+                        <div onclick="openProductModal(${product.id})" class="cursor-pointer img-zoom-container aspect-[4/4.2] bg-cream-200 relative">
+                            <img 
+                                src="${product.img}" 
+                                alt="${product.title}" 
+                                onerror="this.src='https://placehold.co/600x650/E2DDD0/2E4A3E?text=${encodeURIComponent(product.title)}'"
+                                class="w-full h-full object-cover img-zoom"
+                            >
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream-100/90 backdrop-blur-xs text-[11px] text-forest-800 font-medium">
+                                ${product.tag.split('・')[0]}
+                            </span>
+                        </div>
+
+                        <!-- 商品文字 -->
+                        <div class="p-6 space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 onclick="openProductModal(${product.id})" class="cursor-pointer font-serif text-lg font-semibold text-forest-900 group-hover:text-wood-600 transition-colors">
+                                    ${product.title}
+                                </h3>
+                                <span class="font-en text-lg font-semibold text-forest-800 shrink-0">NT$ ${product.price}</span>
+                            </div>
+                            <p class="text-xs text-forest-800/70 leading-relaxed font-light line-clamp-2">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 卡片底部按鈕 -->
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-2">
+                        <button onclick="openProductModal(${product.id})" class="flex-1 py-2.5 rounded-full border border-forest-800/25 text-xs text-forest-800 hover:bg-cream-200 transition-colors">
+                            查看詳情
+                        </button>
+                        <button onclick="addToCart(${product.id})" aria-label="加入購物袋" class="p-2.5 rounded-full bg-forest-800 text-cream-100 hover:bg-forest-700 transition-colors shadow-xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. 分類篩選按鈕邏輯
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-forest-800', 'text-cream-100');
+                    b.classList.add('bg-cream-200/80', 'text-forest-800');
+                });
+                btn.classList.remove('bg-cream-200/80', 'text-forest-800');
+                btn.classList.add('bg-forest-800', 'text-cream-100');
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        // 5. 商品詳情彈窗 (Modal) 控制
+        function openProductModal(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.img;
+            document.getElementById('modal-img').alt = product.title;
+            document.getElementById('modal-tag').textContent = product.tag;
+            document.getElementById('modal-title').textContent = product.title;
+            document.getElementById('modal-subtitle').textContent = product.subtitle;
+            document.getElementById('modal-price').textContent = `NT$ ${product.price}`;
+            document.getElementById('modal-desc').textContent = product.fullDesc;
+            document.getElementById('modal-notes').textContent = product.notes;
+            document.getElementById('modal-ingredients').textContent = product.ingredients;
+            document.getElementById('modal-spec').textContent = product.spec;
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 6. 購物車互動邏輯
+        function addToCart(id) {
+            const product = productsData.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`已將「${product.title}」加入購物袋`);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = `NT$ ${totalAmount.toLocaleString()}`;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <p class="font-serif text-lg text-forest-800/60">您的購物袋目前是空的</p>
+                        <p class="text-xs text-forest-800/50">探索森沐自然香氛，挑選屬於您的療癒單品</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 p-3 rounded-2xl bg-cream-100 border border-forest-800/10">
+                    <img src="${item.img}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif text-sm font-semibold text-forest-900 truncate">${item.title}</h4>
+                        <p class="font-en text-sm text-wood-600 font-medium mt-0.5">NT$ ${item.price}</p>
+                        <div class="flex items-center gap-3 mt-2">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-cream-200 text-forest-800 text-xs flex items-center justify-center hover:bg-forest-800 hover:text-cream-100 transition-colors">-</button>
+                            <span class="text-xs font-medium text-forest-900">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-cream-200 text-forest-800 text-xs flex items-center justify-center hover:bg-forest-800 hover:text-cream-100 transition-colors">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkoutSimulation() {
+            if (cart.length === 0) {
+                showToast('請先將商品加入購物袋');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer();
+            showToast('感謝您的訂購！模擬訂單已建立');
+        }
+
+        // 7. 輕量提示吐司 (Toast)
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // 8. 手機版漢堡選單控制
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // 9. 聯絡表單送出互動
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+            showToast('預約訊息已成功送出');
+        });
+
+        function resetContactForm() {
+            contactForm.reset();
+            formSuccess.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        }
+
+        // 10. 捲動進場淡入動畫 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 初始化渲染
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
